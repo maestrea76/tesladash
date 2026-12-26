@@ -7,6 +7,7 @@ import Clock from '../components/Clock.svelte';
 import UrlLauncher from '../components/UrlLauncher.svelte';
 import { Font } from 'astro:assets';
 import ClientRouter from 'astro/components/ClientRouter.astro';
+import '../styles/hig-trial.css';
 
 interface App {
 	name: string;
@@ -89,6 +90,7 @@ const YOUTUBE_REDIRECT = 'https://www.youtube.com/redirect?q=';
 const configPath = join(process.cwd(), 'src/data/config.me.yml');
 const raw = readFileSync(configPath, 'utf-8');
 const config = yaml.load(raw) as Config;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const categories = await Promise.all(
 	config.categories.map(async (cat) => ({
@@ -105,7 +107,7 @@ const categories = await Promise.all(
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="hig-trial">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -122,7 +124,7 @@ const categories = await Promise.all(
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" media="print" onload="this.media='all'" />
 		<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap" /></noscript>
 		<Font cssVariable="--font-geist" preload />
-		<link rel="preload" href="/logos/tesdash.webp" as="image" type="image/webp" fetchpriority="high" />
+		<link rel="preload" href={`${base}/logos/tesdash.webp`} as="image" type="image/webp" fetchpriority="high" />
 		<ClientRouter />
 		<script defer src="https://umami.crstian.me/script.js" data-website-id="ae9aeef2-57e2-43ea-a470-bd74841115c9"></script>
 	</head>
@@ -160,7 +162,7 @@ const categories = await Promise.all(
 				</div>
 				<h1 class="logo">
 					<picture>
-						<img src="/logos/tesdash.webp" alt="Tesdash" class="logo-img" fetchpriority="high" width="600" height="335" />
+						<img src={`${base}/logos/tesdash.webp`} alt="Tesdash" class="logo-img" fetchpriority="high" width="600" height="335" />
 					</picture>
 				</h1>
 				<div class="header-right">
