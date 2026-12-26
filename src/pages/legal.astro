@@ -1,9 +1,11 @@
 ---
 import ClientRouter from 'astro/components/ClientRouter.astro';
+import '../styles/hig-trial.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="hig-trial">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,7 +30,7 @@ import ClientRouter from 'astro/components/ClientRouter.astro';
 
 		<main>
 			<header>
-				<a href="/" class="back-link">
+				<a href={`${base}/`} class="back-link">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
 					Back
 				</a>

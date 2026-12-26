@@ -8,6 +8,7 @@ import UrlLauncher from '../components/UrlLauncher.svelte';
 import UserLogin from '../components/UserLogin.svelte';
 import { Font } from 'astro:assets';
 import ClientRouter from 'astro/components/ClientRouter.astro';
+import '../styles/hig-trial.css';
 
 interface App {
 	name: string;
@@ -113,7 +114,7 @@ const categories = await Promise.all(
 ---
 
 <!doctype html>
-<html lang="en" data-base={base}>
+<html lang="en" class="hig-trial" data-base={base}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
